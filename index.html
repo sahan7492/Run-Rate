@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ক্রিকেট পয়েন্ট টেবিল ও NRR ক্যালকুলেটর</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🏏 ক্রিকেট টুর্নামেন্ট পয়েন্ট টেবিল</h1>
+      <p>অটোমেটিক নেট রান রেট (NRR) ও র‍্যাংকিং ক্যালকুলেটর</p>
+    </header>
+
+    <!-- পয়েন্ট টেবিল -->
+    <section class="card">
+      <div class="card-header">
+        <h2>পয়েন্ট টেবিল</h2>
+        <button id="resetBtn" class="btn-danger">রিসেট করুন</button>
+      </div>
+      <div class="table-responsive">
+        <table id="pointsTable">
+          <thead>
+            <tr>
+              <th>অবস্থান</th>
+              <th>টিমের নাম</th>
+              <th>ম্যাচ</th>
+              <th>জয়</th>
+              <th>হার</th>
+              <th>টাই</th>
+              <th>পয়েন্ট</th>
+              <th>NRR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- জাভাস্ক্রিপ্ট দিয়ে অটোমেটিক লোড হবে -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ম্যাচ যুক্ত করার ফর্ম -->
+    <section class="card">
+      <h2>নতুন ম্যাচের স্কোর যোগ করুন</h2>
+      <form id="matchForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="maxOvers">ম্যাচের নির্ধারিত ওভার (যেমন: 10, 12, 20)</label>
+            <input type="number" id="maxOvers" value="20" min="1" required>
+          </div>
+          <div class="form-group">
+            <label for="winner">ম্যাচের ফলাফল (কে জিতেছে?)</label>
+            <select id="winner" required>
+              <option value="team1">টিম ১ জিতেছে</option>
+              <option value="team2">টিম ২ জিতেছে</option>
+              <option value="tie">টাই / ড্র</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="teams-grid">
+          <!-- টিম ১ -->
+          <div class="team-box">
+            <h3>টিম ১</h3>
+            <div class="form-group">
+              <label for="team1">টিম নির্বাচন করুন</label>
+              <select id="team1" required></select>
+            </div>
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="runs1">রান</label>
+                <input type="number" id="runs1" min="0" required placeholder="150">
+              </div>
+              <div class="form-group">
+                <label for="wickets1">উইকেট</label>
+                <input type="number" id="wickets1" min="0" max="10" required placeholder="6">
+              </div>
+              <div class="form-group">
+                <label for="overs1">ওভার</label>
+                <input type="number" id="overs1" step="0.1" min="0.1" required placeholder="20.0">
+              </div>
+            </div>
+          </div>
+
+          <!-- টিম ২ -->
+          <div class="team-box">
+            <h3>টিম ২</h3>
+            <div class="form-group">
+              <label for="team2">টিম নির্বাচন করুন</label>
+              <select id="team2" required></select>
+            </div>
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="runs2">রান</label>
+                <input type="number" id="runs2" min="0" required placeholder="140">
+              </div>
+              <div class="form-group">
+                <label for="wickets2">উইকেট</label>
+                <input type="number" id="wickets2" min="0" max="10" required placeholder="10">
+              </div>
+              <div class="form-group">
+                <label for="overs2">ওভার</label>
+                <input type="number" id="overs2" step="0.1" min="0.1" required placeholder="18.4">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">ম্যাচ যোগ করুন ও হিসাব করুন</button>
+      </form>
+      <p class="note">
+        * নোট: ১০ ওভার ৪ বল লিখতে হলে <b>10.4</b> লিখুন। কোনো টিম <b>১০ উইকেট (অল-আউট)</b> হলে অটোমেটিক ম্যাচের পুরো ওভার ধরে NRR হিসাব হবে।
+      </p>
+    </section>
+
+    <!-- ম্যাচের তালিকা -->
+    <section class="card">
+      <h2>সম্পন্ন হওয়া ম্যাচের তালিকা</h2>
+      <ul id="matchHistory" class="match-list">
+        <!-- ম্যাচের ইতিহাস এখানে দেখাবে -->
+      </ul>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
